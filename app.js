@@ -8,11 +8,16 @@ const server = express();
 
 server.use(express.json())
 server.use(cors)
-server.use('/',(req,res,next)=>{
-    console.log("method :",req.method);
-    console.log("url :",req.url); 
-next()
-})
+server.use('/', (req, res, next) => {
+    const currentTime = new Date(); 
+    const formattedTime = currentTime.toTimeString(); 
+    console.log("-------------------------------");
+    console.log("Time:", formattedTime);
+    console.log("Method:", req.method);
+    console.log("URL:", req.url); 
+    console.log("-------------------------------");
+    next();
+});
 
 startRoute(server)
 
